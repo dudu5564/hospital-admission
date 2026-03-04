@@ -1,0 +1,251 @@
+/* =========================================================================
+   Design System / Variáveis 
+   ========================================================================= */
+   :root {
+    /* Cores Neutras (Fundo, Bordas, Textos auxiliares) - Baixa carga cognitiva */
+    --color-bg-body: #f4f7fb;
+    --color-bg-card: #ffffff;
+    --color-border: #d1d5db;
+    --color-border-focus: #3b82f6;
+    
+    /* Tipografia (Alto contraste e legibilidade) */
+    --color-text-main: #111827;
+    --color-text-muted: #6b7280;
+    
+    /* Cores de Ação (Ação Primária com Alto Contraste) */
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    
+    /* Feedback / Erros (Redundância Visual - Acessibilidade para Daltônicos) */
+    --color-error-bg: #fef2f2;
+    --color-error-border: #dc2626;
+    --color-error-text: #b91c1c;
+
+    /* Sombras e Raios */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+}
+
+/* =========================================================================
+   Reset e Base (Foco e Atenção: Removendo distrações)
+   ========================================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-bg-body);
+    color: var(--color-text-main);
+    line-height: 1.5;
+    padding: 2rem 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+/* Container Principal */
+.admission-container {
+    background-color: var(--color-bg-card);
+    width: 100%;
+    max-width: 800px;
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+/* Cabeçalho Limpo */
+.admission-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    border-bottom: 2px solid var(--color-bg-body);
+    padding-bottom: 1.5rem;
+}
+
+.admission-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin-bottom: 0.5rem;
+}
+
+.admission-header p {
+    color: var(--color-text-muted);
+}
+
+/* =========================================================================
+   Gestalt: Lei da Proximidade e Agrupamento
+   ========================================================================= */
+.form-group-section {
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background-color: #fafafa;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.form-group-section h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--color-text-main);
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* =========================================================================
+   Campos do Formulário
+   ========================================================================= */
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-wrapper.full-width {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    background-color: #fff;
+}
+
+/* Foco Visível para Navegação */
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Texto Auxiliar */
+.helper-text {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-top: 0.25rem;
+}
+
+/* =========================================================================
+   Redundância Visual (Acessibilidade e Tratamento de Erros)
+   ========================================================================= */
+/* Mensagem de erro oculta por padrão */
+.error-message {
+    display: none; 
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-error-text);
+    background-color: var(--color-error-bg);
+    padding: 0.5rem;
+    border-radius: 4px;
+    border-left: 4px solid var(--color-error-border);
+}
+
+/* Ao adicionar a classe '.has-error' via JS no wrapper */
+.input-wrapper.has-error input,
+.input-wrapper.has-error textarea {
+    border-color: var(--color-error-border);
+    background-color: var(--color-error-bg);
+}
+
+.input-wrapper.has-error .error-message {
+    display: flex;
+}
+
+/* =========================================================================
+   Progressive Disclosure
+   ========================================================================= */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-weight: 500;
+    margin-bottom: 0;
+}
+
+.checkbox-label input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--color-primary);
+}
+
+/* Estado oculto */
+.progressive-disclosure-content {
+    display: none;
+    margin-top: 1rem;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Estado vísivel (controlado via JS) */
+.progressive-disclosure-content.is-visible {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================================
+   Ação Primária (Alto Contraste)
+   ========================================================================= */
+.form-actions {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+    font-weight: 600;
+    font-size: 1.125rem;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: var(--shadow-sm);
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .btn-primary {
+        width: auto;
+    }
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-primary:active {
+    transform: translateY(2px);
+}
