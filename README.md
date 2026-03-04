@@ -16,12 +16,3 @@ Este repositório contém o Trabalho Prático focado na aplicação dos conceito
 **Qual técnica foi mais desafiadora em aplicar?**
 
 De todas as premissas, a implementação da **Redundância Visual para Tratamento de Erros e o Progressive Disclosure** foi a mais desafiadora na ótica do código Vanilla JS x UX. É sempre delicado manipular o HTML DOM forçando o estado visual de falha (border, icones) e ao mesmo tempo garantindo que assim que o recepcionista começar a consertar digitando um novo texto, a falha visual saia instantaneamente de vista (para não causar frustração passiva no usuário). Associar os atributos de Acessibilidade `aria-live="polite"` para os *screen readers* junto às transições CSS suaves formou uma experiência imersiva fantástica.
-
-## Como Executar
-
-1. Clone o repositório (`git clone`).
-2. Abra o arquivo `index.html` em qualquer navegador (Chrome, Edge, Firefox).
-3. Tente enviar os dados rapidamente sem preencher nada para testar os estados de IHC.
-
---- 
-*Construído com HTML5, CSS3 Variáveis (Design System) e Vanilla JS*
